@@ -1,173 +1,57 @@
-/* Estilos generales */
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
+:root{--navy:#17324d;--steel:#356079;--paper:#fff;--tint:#eef2f5;--ink:#22282e;--amber:#f2a900}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:1.05rem/1.6 "Source Sans 3",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;color:var(--navy);line-height:1.2;margin:0 0 .6rem}
+h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;color:#fff}
+h2{font-size:1.7rem}
+h3{font-size:1.1rem}
+a{color:var(--steel)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{background:var(--navy);position:sticky;top:0;z-index:2}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;min-height:60px}
+nav a{color:#fff;text-decoration:none}
+.brand{font:800 1.15rem Archivo,Arial,sans-serif}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:8px 0}
+section{padding:64px 0;scroll-margin-top:90px}
+#hero{background:var(--navy);color:#fff;border-bottom:6px solid var(--amber)}
+.hero{display:grid;grid-template-columns:1fr minmax(240px,28%);gap:48px;align-items:center}
+/* La imagen se conserva completa. Solo se encuadra en la portada. */
+.retrato{width:100%;aspect-ratio:4/5;position:relative;overflow:hidden;border-radius:14px;background:var(--tint);box-shadow:0 14px 40px #081a314d}
+.retrato img{display:block;position:absolute;width:200%;max-width:none;height:auto;left:-51%;top:-59%}
+.hero h1{letter-spacing:-.04em;text-wrap:balance}
+.hero p{font-size:1.18rem;max-width:56ch;text-wrap:pretty;margin:18px 0 26px}
+.hero .button{font-weight:700}
+.hero .button:hover,form .button:hover{background:#ffc744}
+.button{display:inline-block;background:var(--amber);color:#17202a;border:0;border-radius:4px;padding:12px 24px;font:600 1rem Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.tint{background:var(--tint)}
+.split{display:grid;grid-template-columns:1fr 2fr;gap:40px}
+.service{display:grid;grid-template-columns:1fr 2fr;gap:40px;padding:24px 0;border-top:1px solid #c5d0da}
+.service i{width:1.6em;color:var(--steel)}
+ul,ol{margin:0;padding-left:1.1rem}
+ol{list-style:none;padding:0}
+ol li{border-left:3px solid var(--amber);padding:0 0 4px 20px;margin-bottom:28px}
+.date{margin:0;color:var(--steel);font-weight:600}
+ol p{margin:0}
+form{display:flex;flex-direction:column;gap:8px}
+input,select,textarea{font:inherit;padding:10px;border:1px solid #aab7c4;border-radius:4px;width:100%}
+.social a{font-size:2rem;margin-right:18px}
+footer{background:var(--navy);color:#fff;text-align:center;padding:12px}
+@media(max-width:720px){
+  .hero,.split,.service{grid-template-columns:1fr;gap:20px}
+  section{padding:40px 0;scroll-margin-top:110px}
+  #hero{padding:28px 0 36px}
+  .hero{justify-items:center;text-align:center;gap:24px}
+  .hero .retrato{grid-row:1;width:154px;border-radius:50%;aspect-ratio:1/1}
+  .retrato img{top:-72%}
+  .hero p{font-size:1.06rem;margin:14px 0 21px}
+  nav{flex-direction:column;justify-content:center;padding-block:8px}
+  nav ul{font-size:clamp(.82rem,3.7vw,1rem);width:100%;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;padding:6px 0}
+  .wrap{padding-inline:clamp(15px,5vw,24px)}
+  input,select,textarea,form,.split>*{min-width:0}
+  h3{overflow-wrap:break-word}
 }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-header {
-  background: #333;
-  color: white;
-  padding: 10px 20px;
-}
-
-header nav ul {
-  display: flex;
-  justify-content: flex-end;
-  list-style: none;
-}
-
-header nav ul li {
-  margin: 0 10px;
-}
-
-header nav ul li a {
-  color: white;
-  text-decoration: none;
-}
-
-#hero {
-  background: linear-gradient(to bottom, #4CAF50, #2E7D32);
-  color: white;
-  text-align: center;
-  padding: 100px 20px;
-}
-
-section {
-  padding: 40px 20px;
-  text-align: center;
-}
-
-.button {
-  background: #4CAF50;
-  color: white;
-  padding: 10px 20px;
-  text-decoration: none;
-  border-radius: 5px;
-}
-
-form input, form textarea {
-  width: 80%;
-  margin: 10px 0;
-  padding: 10px;
-}
-
-form button {
-  background: #4CAF50;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  cursor: pointer;
-}
-.profile-image {
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  object-fit: cover;
-  margin-bottom: 20px;
-}
-
-.certificates-container {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin: 20px 0;
-}
-
-.certificate {
-  text-align: center;
-  max-width: 300px;
-}
-
-.cert-image {
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-.contact-container {
-  display: flex;
-  gap: 40px;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-.contact-form {
-  flex: 1;
-  min-width: 300px;
-}
-
-.social-media {
-  flex: 1;
-  min-width: 300px;
-}
-
-.social-icons {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-
-.social-icon {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-decoration: none;
-  color: #333;
-  transition: transform 0.3s ease;
-}
-
-.social-icon:hover {
-  transform: translateY(-5px);
-}
-
-.social-icon img {
-  width: 40px;
-  height: 40px;
-  margin-bottom: 8px;
-}
-
-.social-icon span {
-  font-size: 14px;
-}
-
-/* Asegúrate de que el formulario existente se vea bien */
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-input, textarea {
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-}
-
-button {
-  padding: 10px 20px;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-button:hover {
-  background-color: #0056b3;
-}
-.social-icon i {
-  font-size: 40px;
-  margin-bottom: 8px;
-}
-
-/* Colores específicos para cada red social */
-.fa-instagram { color: #E4405F; }
-.fa-facebook { color: #1877F2; }
-.fa-whatsapp { color: #25D366; }
-.fa-linkedin { color: #0A66C2; }
+nav a:hover,.social a:hover{text-decoration:underline;text-underline-offset:.26em}
